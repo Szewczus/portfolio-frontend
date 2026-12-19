@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 const GOLD = [212, 175, 55]
 const PINK = [236, 72, 153]
 const BLUE = [56, 132, 255]
-const COLORS = [GOLD, PINK, BLUE]
+const COLORS = [GOLD, BLUE, PINK]
 
 export function WaveParticles() {
     const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -33,22 +33,26 @@ export function WaveParticles() {
         const draw = () => {
             ctx.clearRect(0, 0, width, height)
             ctx.globalCompositeOperation = isDark ? 'lighter' : 'source-over'
-            const layers = 6
-            const spacing = 12
+            const layers = 8
+            const spacing = 16
 
             for (let l = 0; l < layers; l++) {
-                const baseY = height * (0.45 + l * 0.08)
-                const amp = 18 + l * 6
                 const color = COLORS[l % COLORS.length]
+                const amp = 10 + l * 3
 
                 for (let x = 0; x <= width; x += spacing) {
+                    const progress = x / width
+                    const top = height * 0.5
+                    const sCurve = Math.sin(progress * Math.PI * 2) * height * 0.04
+                    const baseY = top + sCurve + (l - layers / 2) * 32
+
                     const y =
                         baseY +
                         Math.sin(x * 0.008 + time * 0.6 + l) * amp +
                         Math.sin(x * 0.02 - time * 0.9 + l * 2) * amp * 0.3
                     const shimmer = (Math.sin(x * 0.05 + time * 2 + l) + 1) / 2
                     const alpha = isDark ? 0.15 + shimmer * 0.55 : 0.3 + shimmer * 0.6
-                    const radius = 0.8 + shimmer * 1.6
+                    const radius = 1.5 + shimmer * 2.5
 
                     ctx.fillStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, ${alpha})`
                     ctx.beginPath()
@@ -96,5 +100,11 @@ export function WaveParticles() {
         }
     }, [])
 
-    return <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
+    return (
+        <canvas
+            ref={canvasRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute  inset-0 -z-10 h-full w-full"
+        />
+    )
 }
