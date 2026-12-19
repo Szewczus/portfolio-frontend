@@ -1,5 +1,7 @@
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { ThemeToggle } from '@/theme/ThemeToggle'
+import { ScrollGradient } from '@/components/layout/ScrollGradient'
 import { WaveParticles } from '@/components/layout/WaveParticles'
 import { CertificateList } from '@/components/sections/CertificateList'
 import { ExperienceList } from '@/components/sections/ExperienceList'
@@ -8,7 +10,8 @@ import profileImg from '@/assets/img.png'
 
 function App() {
     return (
-        <div className="min-h-screen bg-background text-foreground">
+        <div className="relative isolate min-h-screen bg-background text-foreground">
+            <ScrollGradient />
             {/* NAVBAR */}
             <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur">
                 <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
@@ -30,7 +33,7 @@ function App() {
             {/* HERO */}
             <section className="relative isolate overflow-hidden">
                 <WaveParticles />
-                <div className="absolute inset-0 -z-10 bg-gradient-to-l from-background via-background/70 to-transparent" />
+                <div className="absolute inset-0 -z-10 bg-gradient-to-l from-background via-background/70 to-transparent mask-b-from-80%" />
 
                 <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 md:grid-cols-[1fr_auto] md:items-start md:pt-44 md:pb-32">
                     <div>
@@ -41,7 +44,9 @@ function App() {
                         <h1 className="mt-6 text-4xl font-bold md:text-6xl">Senior Java Developer</h1>
                         <p className="mt-4 text-lg text-muted-foreground">Spring Boot · Kafka · React · AWS</p>
                         <div className="mt-8 flex flex-wrap gap-4">
-                            <Button className="bg-amber-400 text-slate-950 hover:bg-amber-300">Contact me</Button>
+                            <a href="#contact" className={cn(buttonVariants(), 'bg-amber-400 text-slate-950 hover:bg-amber-300')}>
+                                Contact me
+                            </a>
                             <Button variant="outline">Download CV</Button>
                         </div>
                     </div>

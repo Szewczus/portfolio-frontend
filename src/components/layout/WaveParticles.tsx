@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 const GOLD = [212, 175, 55]
 const PINK = [236, 72, 153]
 const BLUE = [56, 132, 255]
-const COLORS = [GOLD, BLUE, PINK]
+const COLORS = [PINK, BLUE, GOLD]
 
 export function WaveParticles() {
     const canvasRef = useRef<HTMLCanvasElement>(null)
