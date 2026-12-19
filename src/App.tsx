@@ -1,4 +1,4 @@
-import { Button, buttonVariants } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { ThemeToggle } from '@/theme/ThemeToggle'
 import { ScrollGradient } from '@/components/layout/ScrollGradient'
@@ -9,6 +9,7 @@ import { ContactLinks } from '@/components/sections/ContactLinks'
 import { ExperienceList } from '@/components/sections/ExperienceList'
 import { SkillList } from '@/components/sections/SkillList'
 import profileImg from '@/assets/img.png'
+import cvFile from '@/assets/Ewa_Wieleba.pdf'
 
 function App() {
     return (
@@ -49,7 +50,9 @@ function App() {
                             <a href="#contact" className={cn(buttonVariants(), 'bg-amber-400 text-slate-950 hover:bg-amber-300')}>
                                 Contact me
                             </a>
-                            <Button variant="outline">Download CV</Button>
+                            <a href={cvFile} download="Ewa_Wieleba.pdf" className={cn(buttonVariants({ variant: 'outline' }))}>
+                                Download CV
+                            </a>
                         </div>
                     </div>
                     <div className="relative isolate order-first mx-auto w-fit md:order-last md:mt-16">
