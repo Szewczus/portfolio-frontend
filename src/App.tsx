@@ -1,5 +1,7 @@
 import { Button } from '@/components/ui/button'
 import { ThemeToggle } from '@/theme/ThemeToggle'
+import { WaveParticles } from '@/components/layout/WaveParticles'
+
 function App() {
     return (
         <div className="min-h-screen bg-background text-foreground">
@@ -18,26 +20,44 @@ function App() {
                 </nav>
             </header>
 
-            <main className="mx-auto max-w-6xl px-6">
-                {/* HERO */}
-                <section className="grid items-center gap-12 py-24 md:grid-cols-[1fr_auto]">
+            {/* HERO */}
+            <section className="relative isolate overflow-hidden bg-slate-50 dark:bg-slate-950">
+                <WaveParticles />
+                <div className="absolute inset-0 bg-gradient-to-r from-slate-50 via-slate-50/70 to-transparent dark:from-slate-950 dark:via-slate-950/70" />
+                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-background" />
+
+                <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 md:grid-cols-[1fr_auto] md:py-32">
                     <div>
-                        <p className="text-sm text-muted-foreground">● Available for B2B projects</p>
-                        <h1 className="mt-4 text-4xl font-bold md:text-6xl">Senior Java Developer</h1>
-                        <p className="mt-4 text-lg text-muted-foreground">Spring Boot · Kafka · React · AWS</p>
-                        <div className="mt-8 flex gap-4">
-                            <Button>Contact me</Button>
-                            <Button variant="outline">Download CV</Button>
+                        <p className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-400/15 px-3 py-1 text-sm text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300">
+                            <span className="size-2 rounded-full bg-amber-500 dark:bg-amber-400" />
+                            Available for B2B projects
+                        </p>
+                        <h1 className="mt-6 text-4xl font-bold text-slate-900 md:text-6xl dark:text-white">
+                            Senior Java Developer
+                        </h1>
+                        <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">
+                            Spring Boot · Kafka · React · AWS
+                        </p>
+                        <div className="mt-8 flex flex-wrap gap-4">
+                            <Button className="bg-amber-400 text-slate-950 hover:bg-amber-300">Contact me</Button>
+                            <Button
+                                variant="outline"
+                                className="border-slate-300 bg-transparent text-slate-900 hover:bg-slate-900/5 dark:border-white/30 dark:text-white dark:hover:bg-white/10 dark:hover:text-white"
+                            >
+                                Download CV
+                            </Button>
                         </div>
                     </div>
 
                     <img
                         src="/profile.jpg"
                         alt="Ewa Wieleba"
-                        className="order-first mx-auto size-48 rounded-2xl object-cover shadow-lg md:order-last md:size-80"
+                        className="order-first mx-auto size-48 rounded-2xl object-cover shadow-2xl ring-1 ring-black/5 md:order-last md:size-80 dark:ring-white/10"
                     />
-                </section>
+                </div>
+            </section>
 
+            <main className="mx-auto max-w-6xl px-6">
                 {/* ABOUT */}
                 <section id="about" className="py-16">
                     <h2 className="text-2xl font-semibold">About</h2>
