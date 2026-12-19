@@ -1,6 +1,10 @@
 import { Button } from '@/components/ui/button'
 import { ThemeToggle } from '@/theme/ThemeToggle'
 import { WaveParticles } from '@/components/layout/WaveParticles'
+import { CertificateList } from '@/components/sections/CertificateList'
+import { ExperienceList } from '@/components/sections/ExperienceList'
+import { SkillList } from '@/components/sections/SkillList'
+import profileImg from '@/assets/img.png'
 
 function App() {
     return (
@@ -8,7 +12,10 @@ function App() {
             {/* NAVBAR */}
             <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur">
                 <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-                    <a href="#" className="font-semibold">Ewa Wieleba</a>
+                    <a href="#" className="flex items-center gap-3 font-semibold">
+                        <img src={profileImg} alt="" className="size-10 rounded-full object-cover" />
+                        Ewa Wieleba
+                    </a>
                     <div className="flex items-center gap-6 text-sm">
                         <a href="#about" className="hidden md:inline hover:text-primary">About</a>
                         <a href="#skills" className="hidden md:inline hover:text-primary">Skills</a>
@@ -25,7 +32,7 @@ function App() {
                 <WaveParticles />
                 <div className="absolute inset-0 -z-10 bg-gradient-to-l from-background via-background/70 to-transparent" />
 
-                <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 md:grid-cols-[1fr_auto] md:py-32">
+                <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 md:grid-cols-[1fr_auto] md:items-start md:pt-44 md:pb-32">
                     <div>
                         <p className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-400/15 px-3 py-1 text-sm text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300">
                             <span className="size-2 rounded-full bg-amber-500 dark:bg-amber-400" />
@@ -38,12 +45,23 @@ function App() {
                             <Button variant="outline">Download CV</Button>
                         </div>
                     </div>
-
-                    <img
-                        src="/profile.jpg"
-                        alt="Ewa Wieleba"
-                        className="order-first mx-auto size-48 rounded-2xl object-cover shadow-2xl ring-1 ring-black/5 md:order-last md:size-80 dark:ring-white/10"
-                    />
+                    <div className="relative isolate order-first mx-auto w-fit md:order-last md:mt-16">
+                        {/* soft glow behind the frame */}
+                        <div
+                            aria-hidden="true"
+                            className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-[rgb(212,175,55)] via-[rgb(236,72,153)] to-[rgb(56,132,255)] opacity-20 blur-2xl dark:opacity-25"
+                        />
+                        {/* gradient frame */}
+                        <div className="rounded-3xl bg-gradient-to-br from-[rgb(212,175,55)]/60 via-[rgb(236,72,153)]/60 to-[rgb(56,132,255)]/60 p-[3px] shadow-xl">
+                            <div className="rounded-[calc(1.5rem-3px)] bg-background p-1.5">
+                                <img
+                                    src={profileImg}
+                                    alt="Ewa Wieleba"
+                                    className="size-48 rounded-2xl object-cover md:size-80 dark:brightness-90"
+                                />
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -74,19 +92,25 @@ function App() {
                 {/* SKILLS */}
                 <section id="skills" className="py-16">
                     <h2 className="text-2xl font-semibold">Skills</h2>
-                    <div className="mt-8">[SkillGroup list – loop from API]</div>
+                    <div className="mt-8">
+                        <SkillList />
+                    </div>
                 </section>
 
                 {/* EXPERIENCE */}
                 <section id="experience" className="py-16">
                     <h2 className="text-2xl font-semibold">Experience</h2>
-                    <div className="mt-8">[ExperienceCard list – loop from API]</div>
+                    <div className="mt-8">
+                        <ExperienceList />
+                    </div>
                 </section>
 
                 {/* CERTIFICATIONS */}
                 <section className="py-16">
                     <h2 className="text-2xl font-semibold">Certifications</h2>
-                    <div className="mt-8">[CertificationCard list – loop from API]</div>
+                    <div className="mt-8">
+                        <CertificateList />
+                    </div>
                 </section>
 
                 {/* CONTACT */}
