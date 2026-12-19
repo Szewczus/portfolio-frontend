@@ -4,6 +4,8 @@ import { ThemeToggle } from '@/theme/ThemeToggle'
 import { ScrollGradient } from '@/components/layout/ScrollGradient'
 import { WaveParticles } from '@/components/layout/WaveParticles'
 import { CertificateList } from '@/components/sections/CertificateList'
+import { ContactForm } from '@/components/sections/ContactForm'
+import { ContactLinks } from '@/components/sections/ContactLinks'
 import { ExperienceList } from '@/components/sections/ExperienceList'
 import { SkillList } from '@/components/sections/SkillList'
 import profileImg from '@/assets/img.png'
@@ -122,8 +124,8 @@ function App() {
                 <section id="contact" className="py-16">
                     <h2 className="text-2xl font-semibold">Let's work together</h2>
                     <div className="mt-8 grid gap-8 md:grid-cols-2">
-                        <div className="rounded-xl border p-6">[ContactForm]</div>
-                        <div>[Email · LinkedIn · GitHub]</div>
+                        <ContactForm />
+                        <ContactLinks />
                     </div>
                 </section>
             </main>
