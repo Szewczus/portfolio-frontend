@@ -1,9 +1,9 @@
 import { useState, type SubmitEvent } from 'react'
-import { sendContactMessage } from '@/api/contact'
+import { sendContactMessage, type ContactResult } from '@/api/contact'
 import { Button } from '@/components/ui/button'
 import type { Translations } from '@/language/translations'
 
-type Status = 'idle' | 'sending' | 'sent' | 'blank' | 'failed'
+type Status = 'idle' | 'sending' | 'blank' | 'failed' | ContactResult
 
 const fieldClass =
     'w-full rounded-lg border bg-background/60 px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'
@@ -33,9 +33,10 @@ export function ContactForm({ texts }: { texts: Translations['contact'] }) {
 
         setStatus('sending')
         try {
-            await sendContactMessage(message)
-            form.reset()
-            setStatus('sent')
+            const result = await sendContactMessage({ ...message, website: read('website') })
+            // A duplicate has already been delivered, so for the sender it is a success too.
+            if (result === 'sent' || result === 'duplicate') form.reset()
+            setStatus(result)
         } catch (error) {
             console.error(error)
             setStatus('failed')
@@ -51,10 +52,14 @@ export function ContactForm({ texts }: { texts: Translations['contact'] }) {
                 <input name="surname" required maxLength={100} autoComplete="family-name" placeholder={texts.surname} aria-label={texts.surname} className={fieldClass} />
             </div>
             <textarea name="about" required maxLength={5000} rows={5} placeholder={texts.about} aria-label={texts.about} className={`${fieldClass} resize-y`} />
+            {/* Honypot: hidden from people and screen readers. The API ignores messages with this field filled in. */}
+            <div className="sr-only" aria-hidden="true">
+                <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+            </div>
             <Button type="submit" disabled={status === 'sending'} className="bg-amber-400 text-slate-950 hover:bg-amber-300">
                 {status === 'sending' ? texts.sending : texts.send}
             </Button>
-            <p role="status" className={status === 'sent' ? 'text-sm' : 'text-sm text-destructive'}>
+            <p role="status" className={status === 'blank' || status === 'invalid' || status === 'failed' ? 'text-sm text-destructive' : 'text-sm'}>
                 {status !== 'idle' && status !== 'sending' && texts[status]}
             </p>
         </form>
