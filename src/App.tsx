@@ -4,6 +4,7 @@ import { LanguageToggle } from '@/language/LanguageToggle'
 import { translations } from '@/language/translations'
 import { useLanguage } from '@/language/useLanguage'
 import { ThemeToggle } from '@/theme/ThemeToggle'
+import { NavLinks } from '@/components/layout/NavLinks'
 import { ScrollGradient } from '@/components/layout/ScrollGradient'
 import { WaveParticles } from '@/components/layout/WaveParticles'
 import { AboutText } from '@/components/sections/AboutText'
@@ -36,10 +37,7 @@ function App() {
                         Ewa Wieleba
                     </a>
                     <div className="flex items-center gap-6 text-sm">
-                        <a href="#about" className="hidden md:inline hover:text-primary">{t.nav.about}</a>
-                        <a href="#skills" className="hidden md:inline hover:text-primary">{t.nav.skills}</a>
-                        <a href="#experience" className="hidden md:inline hover:text-primary">{t.nav.experience}</a>
-                        <a href="#contact" className="hidden md:inline hover:text-primary">{t.nav.contact}</a>
+                        <NavLinks texts={t.nav} />
                         <LanguageToggle label={t.nav.language} language={language} onChange={setLanguage} />
                         <ThemeToggle texts={t.nav} />
                     </div>
