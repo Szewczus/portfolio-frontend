@@ -1,19 +1,23 @@
+import { useCallback } from 'react'
 import { getExperiences } from '@/api/experiences'
 import { useApi } from '@/api/useApi'
+import type { Translations } from '@/language/translations'
+import type { Language } from '@/language/useLanguage'
 
 // The API sends plain dates, so format them in UTC to avoid shifting to the previous month.
-const monthFormat = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' })
-
-function formatMonth(date: string) {
-    return monthFormat.format(new Date(date))
+function formatMonth(date: string, language: Language) {
+    return new Date(date).toLocaleDateString(language, { month: 'short', year: 'numeric', timeZone: 'UTC' })
 }
 
-export function ExperienceList() {
-    const { data: experiences, failed } = useApi(getExperiences)
+type Props = { language: Language; texts: Translations['experience'] }
 
-    if (failed) return <p className="text-muted-foreground">Could not load experience.</p>
-    if (!experiences) return <p className="text-muted-foreground">Loading…</p>
-    if (experiences.length === 0) return <p className="text-muted-foreground">No experience yet.</p>
+export function ExperienceList({ language, texts }: Props) {
+    const load = useCallback((signal: AbortSignal) => getExperiences(language, signal), [language])
+    const { data: experiences, failed } = useApi(load)
+
+    if (failed) return <p className="text-muted-foreground">{texts.failed}</p>
+    if (!experiences) return <p className="text-muted-foreground">{texts.loading}</p>
+    if (experiences.length === 0) return <p className="text-muted-foreground">{texts.empty}</p>
 
     return (
         <ul className="grid gap-6">
@@ -24,11 +28,13 @@ export function ExperienceList() {
                             {experience.position} · {experience.companyName}
                         </h3>
                         <p className="shrink-0 text-sm text-muted-foreground">
-                            {formatMonth(experience.startDate)} –{' '}
-                            {experience.endDate ? formatMonth(experience.endDate) : 'Present'}
+                            {formatMonth(experience.startDate, language)} –{' '}
+                            {experience.endDate ? formatMonth(experience.endDate, language) : texts.present}
                         </p>
                     </div>
-                    <p className="mt-3 text-muted-foreground">{experience.projectDescription}</p>
+                    {experience.projectDescription && (
+                        <p className="mt-3 text-muted-foreground">{experience.projectDescription}</p>
+                    )}
                     <ul className="mt-4 list-disc space-y-2 pl-5 text-sm">
                         {experience.items.map((item) => (
                             <li key={item}>{item}</li>

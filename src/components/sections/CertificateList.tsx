@@ -1,12 +1,13 @@
 import { getCertificates } from '@/api/certificates'
 import { useApi } from '@/api/useApi'
+import type { Translations } from '@/language/translations'
 
-export function CertificateList() {
+export function CertificateList({ texts }: { texts: Translations['certificates'] }) {
     const { data: certificates, failed } = useApi(getCertificates)
 
-    if (failed) return <p className="text-muted-foreground">Could not load certificates.</p>
-    if (!certificates) return <p className="text-muted-foreground">Loading…</p>
-    if (certificates.length === 0) return <p className="text-muted-foreground">No certificates yet.</p>
+    if (failed) return <p className="text-muted-foreground">{texts.failed}</p>
+    if (!certificates) return <p className="text-muted-foreground">{texts.loading}</p>
+    if (certificates.length === 0) return <p className="text-muted-foreground">{texts.empty}</p>
 
     return (
         <ul className="grid gap-6 md:grid-cols-2">

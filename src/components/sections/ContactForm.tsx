@@ -1,19 +1,14 @@
 import { useState, type SubmitEvent } from 'react'
 import { sendContactMessage } from '@/api/contact'
 import { Button } from '@/components/ui/button'
+import type { Translations } from '@/language/translations'
 
 type Status = 'idle' | 'sending' | 'sent' | 'blank' | 'failed'
-
-const MESSAGES: Partial<Record<Status, string>> = {
-    sent: 'Thank you! Your message has been sent.',
-    blank: 'Please fill in all fields.',
-    failed: 'Could not send the message. Please try again.',
-}
 
 const fieldClass =
     'w-full rounded-lg border bg-background/60 px-3 py-2 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50'
 
-export function ContactForm() {
+export function ContactForm({ texts }: { texts: Translations['contact'] }) {
     const [status, setStatus] = useState<Status>('idle')
 
     async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -50,17 +45,17 @@ export function ContactForm() {
     // Limits match the validation in POST /api/contact.
     return (
         <form onSubmit={handleSubmit} className="grid gap-4 rounded-xl border p-6">
-            <input name="email" type="email" required maxLength={254} autoComplete="email" placeholder="Email" aria-label="Email" className={fieldClass} />
+            <input name="email" type="email" required maxLength={254} autoComplete="email" placeholder={texts.email} aria-label={texts.email} className={fieldClass} />
             <div className="grid gap-4 sm:grid-cols-2">
-                <input name="name" required maxLength={100} autoComplete="given-name" placeholder="Name" aria-label="Name" className={fieldClass} />
-                <input name="surname" required maxLength={100} autoComplete="family-name" placeholder="Surname" aria-label="Surname" className={fieldClass} />
+                <input name="name" required maxLength={100} autoComplete="given-name" placeholder={texts.name} aria-label={texts.name} className={fieldClass} />
+                <input name="surname" required maxLength={100} autoComplete="family-name" placeholder={texts.surname} aria-label={texts.surname} className={fieldClass} />
             </div>
-            <textarea name="about" required maxLength={5000} rows={5} placeholder="About" aria-label="About" className={`${fieldClass} resize-y`} />
+            <textarea name="about" required maxLength={5000} rows={5} placeholder={texts.about} aria-label={texts.about} className={`${fieldClass} resize-y`} />
             <Button type="submit" disabled={status === 'sending'} className="bg-amber-400 text-slate-950 hover:bg-amber-300">
-                {status === 'sending' ? 'Sending…' : 'Send message'}
+                {status === 'sending' ? texts.sending : texts.send}
             </Button>
             <p role="status" className={status === 'sent' ? 'text-sm' : 'text-sm text-destructive'}>
-                {MESSAGES[status]}
+                {status !== 'idle' && status !== 'sending' && texts[status]}
             </p>
         </form>
     )

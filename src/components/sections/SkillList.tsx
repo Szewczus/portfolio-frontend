@@ -1,13 +1,14 @@
 import { Icon } from '@iconify/react'
 import { getSkills } from '@/api/skills'
 import { useApi } from '@/api/useApi'
+import type { Translations } from '@/language/translations'
 
-export function SkillList() {
+export function SkillList({ texts }: { texts: Translations['skills'] }) {
     const { data: skills, failed } = useApi(getSkills)
 
-    if (failed) return <p className="text-muted-foreground">Could not load skills.</p>
-    if (!skills) return <p className="text-muted-foreground">Loading…</p>
-    if (skills.length === 0) return <p className="text-muted-foreground">No skills yet.</p>
+    if (failed) return <p className="text-muted-foreground">{texts.failed}</p>
+    if (!skills) return <p className="text-muted-foreground">{texts.loading}</p>
+    if (skills.length === 0) return <p className="text-muted-foreground">{texts.empty}</p>
 
     return (
         <ul className="flex flex-wrap gap-3">

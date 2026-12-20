@@ -3,9 +3,8 @@ import { useEffect, useState } from 'react'
 type Theme = 'light' | 'dark'
 
 function getInitialTheme(): Theme {
-    const saved = localStorage.getItem('theme')
-    if (saved === 'light' || saved === 'dark') return saved
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    // Dark is the default; keep in sync with the inline script in index.html.
+    return localStorage.getItem('theme') === 'light' ? 'light' : 'dark'
 }
 
 export function useTheme() {

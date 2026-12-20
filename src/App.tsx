@@ -1,17 +1,30 @@
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { LanguageToggle } from '@/language/LanguageToggle'
+import { translations } from '@/language/translations'
+import { useLanguage } from '@/language/useLanguage'
 import { ThemeToggle } from '@/theme/ThemeToggle'
 import { ScrollGradient } from '@/components/layout/ScrollGradient'
 import { WaveParticles } from '@/components/layout/WaveParticles'
+import { AboutText } from '@/components/sections/AboutText'
 import { CertificateList } from '@/components/sections/CertificateList'
 import { ContactForm } from '@/components/sections/ContactForm'
 import { ContactLinks } from '@/components/sections/ContactLinks'
 import { ExperienceList } from '@/components/sections/ExperienceList'
 import { SkillList } from '@/components/sections/SkillList'
 import profileImg from '@/assets/img.png'
-import cvFile from '@/assets/Ewa_Wieleba.pdf'
+import cvEn from '@/assets/Ewa_Wieleba_CV_EN.pdf'
+import cvPl from '@/assets/Ewa_Wieleba_CV_PL.pdf'
+
+const CV = {
+    en: { file: cvEn, name: 'Ewa_Wieleba_CV_EN.pdf' },
+    pl: { file: cvPl, name: 'Ewa_Wieleba_CV_PL.pdf' },
+}
 
 function App() {
+    const { language, setLanguage } = useLanguage()
+    const t = translations[language]
+
     return (
         <div className="relative isolate min-h-screen bg-background text-foreground">
             <ScrollGradient />
@@ -23,12 +36,12 @@ function App() {
                         Ewa Wieleba
                     </a>
                     <div className="flex items-center gap-6 text-sm">
-                        <a href="#about" className="hidden md:inline hover:text-primary">About</a>
-                        <a href="#skills" className="hidden md:inline hover:text-primary">Skills</a>
-                        <a href="#experience" className="hidden md:inline hover:text-primary">Experience</a>
-                        <a href="#contact" className="hidden md:inline hover:text-primary">Contact</a>
-                        <span>[PL | EN]</span>
-                        <ThemeToggle />
+                        <a href="#about" className="hidden md:inline hover:text-primary">{t.nav.about}</a>
+                        <a href="#skills" className="hidden md:inline hover:text-primary">{t.nav.skills}</a>
+                        <a href="#experience" className="hidden md:inline hover:text-primary">{t.nav.experience}</a>
+                        <a href="#contact" className="hidden md:inline hover:text-primary">{t.nav.contact}</a>
+                        <LanguageToggle label={t.nav.language} language={language} onChange={setLanguage} />
+                        <ThemeToggle texts={t.nav} />
                     </div>
                 </nav>
             </header>
@@ -42,16 +55,16 @@ function App() {
                     <div>
                         <p className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-400/15 px-3 py-1 text-sm text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300">
                             <span className="size-2 rounded-full bg-amber-500 dark:bg-amber-400" />
-                            Available for B2B projects
+                            {t.hero.badge}
                         </p>
-                        <h1 className="mt-6 text-4xl font-bold md:text-6xl">Senior Java Developer</h1>
+                        <h1 className="mt-6 text-4xl font-bold md:text-6xl">{t.hero.title}</h1>
                         <p className="mt-4 text-lg text-muted-foreground">Spring Boot · Kafka · React · AWS</p>
                         <div className="mt-8 flex flex-wrap gap-4">
                             <a href="#contact" className={cn(buttonVariants(), 'bg-amber-400 text-slate-950 hover:bg-amber-300')}>
-                                Contact me
+                                {t.hero.contact}
                             </a>
-                            <a href={cvFile} download="Ewa_Wieleba.pdf" className={cn(buttonVariants({ variant: 'outline' }))}>
-                                Download CV
+                            <a href={CV[language].file} download={CV[language].name} className={cn(buttonVariants({ variant: 'outline' }))}>
+                                {t.hero.downloadCv}
                             </a>
                         </div>
                     </div>
@@ -78,56 +91,49 @@ function App() {
             <main className="mx-auto max-w-6xl px-6">
                 {/* ABOUT */}
                 <section id="about" className="py-16">
-                    <h2 className="text-2xl font-semibold">About</h2>
-                    <p className="mt-4 max-w-3xl text-muted-foreground">
-                        [Short summary – 2–3 sentences from CV: Java developer building backend systems
-                        for banking and financial services...]
-                    </p>
+                    <h2 className="text-2xl font-semibold">{t.about.title}</h2>
+                    <div className="mt-4">
+                        <AboutText language={language} texts={t.about} />
+                    </div>
                     <div className="mt-8 grid gap-6 md:grid-cols-3">
-                        <div className="rounded-xl border p-6">
-                            <p className="text-3xl font-bold">5+ years</p>
-                            <p className="mt-1 text-sm text-muted-foreground">commercial experience</p>
-                        </div>
-                        <div className="rounded-xl border p-6">
-                            <p className="text-3xl font-bold">Banking</p>
-                            <p className="mt-1 text-sm text-muted-foreground">& financial services</p>
-                        </div>
-                        <div className="rounded-xl border p-6">
-                            <p className="text-3xl font-bold">AWS</p>
-                            <p className="mt-1 text-sm text-muted-foreground">certified</p>
-                        </div>
+                        {t.about.stats.map(({ value, label }) => (
+                            <div key={value} className="rounded-xl border p-6">
+                                <p className="text-3xl font-bold">{value}</p>
+                                <p className="mt-1 text-sm text-muted-foreground">{label}</p>
+                            </div>
+                        ))}
                     </div>
                 </section>
 
                 {/* SKILLS */}
                 <section id="skills" className="py-16">
-                    <h2 className="text-2xl font-semibold">Skills</h2>
+                    <h2 className="text-2xl font-semibold">{t.skills.title}</h2>
                     <div className="mt-8">
-                        <SkillList />
+                        <SkillList texts={t.skills} />
                     </div>
                 </section>
 
                 {/* EXPERIENCE */}
                 <section id="experience" className="py-16">
-                    <h2 className="text-2xl font-semibold">Experience</h2>
+                    <h2 className="text-2xl font-semibold">{t.experience.title}</h2>
                     <div className="mt-8">
-                        <ExperienceList />
+                        <ExperienceList language={language} texts={t.experience} />
                     </div>
                 </section>
 
                 {/* CERTIFICATIONS */}
                 <section className="py-16">
-                    <h2 className="text-2xl font-semibold">Certifications</h2>
+                    <h2 className="text-2xl font-semibold">{t.certificates.title}</h2>
                     <div className="mt-8">
-                        <CertificateList />
+                        <CertificateList texts={t.certificates} />
                     </div>
                 </section>
 
                 {/* CONTACT */}
                 <section id="contact" className="py-16">
-                    <h2 className="text-2xl font-semibold">Let's work together</h2>
+                    <h2 className="text-2xl font-semibold">{t.contact.title}</h2>
                     <div className="mt-8 grid gap-8 md:grid-cols-2">
-                        <ContactForm />
+                        <ContactForm texts={t.contact} />
                         <ContactLinks />
                     </div>
                 </section>
@@ -135,7 +141,7 @@ function App() {
 
             {/* FOOTER */}
             <footer className="border-t py-8 text-center text-sm text-muted-foreground">
-                © 2026 Ewa Wieleba · Built with React + Spring Boot
+                © 2026 Ewa Wieleba · {t.footer}
             </footer>
         </div>
     )
