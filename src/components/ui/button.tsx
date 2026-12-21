@@ -53,5 +53,6 @@ function Button({
     />
   )
 }
-
+// buttonVariants is used by App.tsx to style links as buttons
+// eslint-disable-next-line react-refresh/only-export-components
 export { Button, buttonVariants }
